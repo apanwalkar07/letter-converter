@@ -86,8 +86,9 @@
 <body>
 <main>
   <h2>Number → Letter Code</h2>
-  <input type="number" id="number"
-         min="1" placeholder="Enter a number">
+  <input type="text" id="number"
+         inputmode="numeric" pattern="[0-9]*"
+         autocomplete="off" placeholder="Enter a number">
   <div id="result">—</div>
   <p id="detail">Enter a positive integer</p>
 </main>
@@ -167,6 +168,8 @@ nextButton.addEventListener("click", () => {
 renderTable();
 
 input.addEventListener("input", () => {
+  // Keep the field digits-only, including when text is pasted.
+  input.value = input.value.replace(/[^0-9]/g, "");
   const n = Number(input.value);
 
   if (!Number.isSafeInteger(n) || n < 1) {
