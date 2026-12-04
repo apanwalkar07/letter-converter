@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number to Letter Code</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    text-align: center;
+    padding: 35px 15px;
+    background: #f4f4f4;
+  }
+  main {
+    max-width: 400px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+  }
+  input {
+    font-size: 24px;
+    width: 85%;
+    padding: 12px;
+    text-align: center;
+  }
+  #result {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 25px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h2>Number → Letter Code</h2>
+  <input type="number" id="number"
+         min="1" placeholder="Enter a number">
+  <div id="result">—</div>
+  <p id="detail">Enter a positive integer</p>
+</main>
+
+<script>
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const input = document.getElementById("number");
+const result = document.getElementById("result");
+const detail = document.getElementById("detail");
+
+input.addEventListener("input", () => {
+  const n = Number(input.value);
+
+  if (!Number.isSafeInteger(n) || n < 1) {
+    result.textContent = "—";
+    detail.textContent = "Enter a positive integer";
+    return;
+  }
+
+  const index = (n - 1) % 26;
+  const repetitions = Math.floor((n - 1) / 26) + 1;
+  const letter = alphabet[index];
+
+  result.textContent = letter.repeat(repetitions);
+  detail.textContent = "Letter " + letter +
+    " repeated " + repetitions + " time(s)";
+});
+</script>
+</body>
+</html>
